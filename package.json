@@ -1,0 +1,30 @@
+{
+  "name": "collabflow",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "CollabFlow - Real-time Collaborative Workspace",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @collabflow/api & npm run dev --workspace @collabflow/web",
+    "build": "npm run build --workspace @collabflow/shared && npm run build --workspace @collabflow/api && npm run build --workspace @collabflow/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace @collabflow/shared && npm run test --workspaces --if-present",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.1",
+    "prettier": "^3.4.2",
+    "typescript-eslint": "^8.18.1",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  }
+}

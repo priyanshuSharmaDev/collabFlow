@@ -1,0 +1,7 @@
+import type { Request } from "express";
+
+export function param(req: Request, key: string) {
+  const value = req.params[key];
+  if (typeof value !== "string") throw new Error(`Missing route parameter: ${key}`);
+  return value;
+}
